@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Bookmarker</title>
+  </head>
+  <body class="position-relative">
+    <div
+      class="container text-center mt-5 d-flex position-relative align-items-center flex-column"
+    >
+      <h1 class="m-3">Bookmarker</h1>
+
+      <!-- Form Code -->
+
+      <div class="formBody p-3 m-3">
+        <h4 class="m-4">
+          <i class="fa-solid fa-bookmark"></i> Bookmark your favorite sites
+          <i class="fa-solid fa-bookmark"></i>
+        </h4>
+
+        <div class="mb-3 text-start position-relative">
+          <label for="siteName" class="form-label fw-bold"
+            ><i class="fa-solid fa-book-bookmark me-2"></i> Site Name</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            id="siteName"
+            oninput="nameValidation()"
+            placeholder="Bookmark Name"
+          /><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            class="bi bi-exclamation-circle error"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"
+            />
+            <path
+              d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"
+            />
+          </svg>
+          <i class="fa-solid fa-check check"></i>
+        </div>
+
+        <div class="mb-3 text-start position-relative">
+          <label for="siteUrl" class="form-label fw-bold"
+            ><i class="fa-solid fa-link me-2"></i> Site URL</label
+          >
+          <input
+            type="url"
+            class="form-control"
+            id="siteUrl"
+            oninput="urlValidation()"
+            placeholder="Website URL"
+          /><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            fill="currentColor"
+            class="bi bi-exclamation-circle error"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"
+            />
+            <path
+              d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"
+            />
+          </svg>
+          <i class="fa-solid fa-check check"></i>
+        </div>
+
+        <button
+          type="submit"
+          onclick="addBookmark()"
+          id="submit"
+          class="btn mb-2 text-white py-2 px-5"
+        >
+          Submit
+        </button>
+      </div>
+
+      <!-- Table Code -->
+
+      <table class="table text-center">
+        <thead>
+          <tr>
+            <th class="text-secondary-emphasis" scope="col">Index</th>
+            <th class="text-secondary-emphasis" scope="col">Website Name</th>
+            <th class="text-secondary-emphasis" scope="col">Visit</th>
+            <th class="text-secondary-emphasis" scope="col">Delete</th>
+          </tr>
+        </thead>
+        <tbody id="rowData"></tbody>
+      </table>
+    </div>
+
+    <div class="overlay">
+      <div
+        class="info rounded position-absolute text-secondary-emphasis p-4 row bg-white"
+      >
+        <div class="d-flex justify-content-between">
+          <div>
+            <i class="fa-solid fa-circle text-danger fs-5"></i>
+            <i class="fa-solid fa-circle text-warning fs-5"></i>
+            <i class="fa-solid fa-circle text-success fs-5"></i>
+          </div>
+          <div>
+            <button class="btn" onclick="closeInstructions()">
+              <i class="fa-solid fa-xmark fw-bold fs-4" id="closeOverlay"></i>
+            </button>
+          </div>
+        </div>
+        <p class="text-secondary-emphasis fs-5 my-3">
+          Site Name or Url is not valid, Please follow the rules below :
+        </p>
+
+        <div class="instructions">
+          <p class="text-secondary-emphasis fw-bold">
+            <i class="fa-solid fa-arrow-right me-2 text-danger"></i> Site name
+            must contain at least 3 characters
+          </p>
+          <p class="text-secondary-emphasis fw-bold">
+            <i class="fa-solid fa-arrow-right me-2 text-danger"></i> Site URL
+            must be a valid one
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS Files -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
